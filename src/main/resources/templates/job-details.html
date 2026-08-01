@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Job Details</title>
+  </head>
+
+  <body>
+    <h1>Job Details</h1>
+
+    <button type="button" onclick="history.back()">← Back</button>
+
+    <br /><br />
+
+    <h2 th:text="${job.title}">Job Title</h2>
+
+    <p>
+      <strong>Company:</strong>
+      <span th:text="${job.company}">Company</span>
+    </p>
+
+    <p>
+      <strong>Location:</strong>
+      <span th:text="${job.location}">Location</span>
+    </p>
+
+    <p>
+      <strong>Salary:</strong>
+      <span th:text="${job.salary}">Salary</span>
+    </p>
+
+    <p>
+      <strong>Description:</strong>
+      <span th:text="${job.description}">Description</span>
+    </p>
+
+    <br />
+
+    <a th:href="@{/jobs/{id}/apply(id=${job.id})}">
+      <button type="button">Apply Now</button>
+    </a>
+  </body>
+</html>

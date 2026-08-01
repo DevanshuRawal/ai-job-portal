@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <title>My Applications</title>
+  </head>
+
+  <body>
+    <h1>My Applications</h1>
+
+    <button type="button" onclick="history.back()">← Back</button>
+
+    <br /><br />
+
+    <div th:if="${#lists.isEmpty(applications)}">
+      <p>You have not applied for any jobs yet.</p>
+    </div>
+
+    <div th:each="app : ${applications}">
+      <h2 th:text="${app.job.title}">Job Title</h2>
+
+      <p>
+        <strong>Company:</strong>
+        <span th:text="${app.job.company}">Company</span>
+      </p>
+
+      <p>
+        <strong>Location:</strong>
+        <span th:text="${app.job.location}">Location</span>
+      </p>
+
+      <p>
+        <strong>Applicant:</strong>
+        <span th:text="${app.applicantName}">Applicant</span>
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+        <span th:text="${app.status}">APPLIED</span>
+      </p>
+
+      <hr />
+    </div>
+  </body>
+</html>

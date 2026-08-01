@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Applications</title>
+  </head>
+
+  <body>
+    <h1>Applications</h1>
+
+    <button type="button" onclick="history.back()">← Back</button>
+
+    <br /><br />
+
+    <div th:if="${#lists.isEmpty(applications)}">
+      <p>No applications yet.</p>
+    </div>
+
+    <div th:each="app : ${applications}">
+      <h2 th:text="${app.job.title}">Job Title</h2>
+
+      <p>
+        <strong>Company:</strong>
+        <span th:text="${app.job.company}">Company</span>
+      </p>
+
+      <p>
+        <strong>Applicant:</strong>
+        <span th:text="${app.applicantName}">Applicant</span>
+      </p>
+
+      <p>
+        <strong>Email:</strong>
+        <span th:text="${app.email}">Email</span>
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+        <span th:text="${app.status}">APPLIED</span>
+      </p>
+
+      <form
+        th:action="@{/applications/{id}/shortlist(id=${app.id})}"
+        method="post"
+      >
+        <button type="submit">Shortlist</button>
+      </form>
+
+      <br />
+
+      <form
+        th:action="@{/applications/{id}/reject(id=${app.id})}"
+        method="post"
+      >
+        <button type="submit">Reject</button>
+      </form>
+
+      <hr />
+    </div>
+  </body>
+</html>
