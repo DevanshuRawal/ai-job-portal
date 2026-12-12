@@ -85,14 +85,28 @@ router.get("/", optionalJWT, async (req: AuthenticatedRequest, res) => {
 router.get("/recommended", verifyJWT, async (req: AuthenticatedRequest, res) => {
   const profile = await prisma.seekerProfile.findUnique({ where: { userId: req.user!.userId } });
   const candidateSkills: string[] = profile ? JSON.parse(profile.skills || "[]") : [];
+  const candidateLower = new Set(candidateSkills.map((s) => s.toLowerCase()));
+
   const jobs = await prisma.job.findMany({
     where: { status: "ACTIVE", moderationStatus: "APPROVED" },
     include: { company: true },
+    orderBy: { createdAt: "desc" },
   });
 
-  const matched = await Promise.all(
-    jobs.map(async (job) => {
+  // Fast pre-rank in Node.js so we only invoke the AI matcher on the top 16 candidates
+  // instead of firing 1,200+ HTTP requests to the AI service.
+  const preScored = jobs
+    .map((job) => {
       const skillsRequired: string[] = JSON.parse(job.skillsRequired || "[]");
+      const overlap = skillsRequired.filter((s) => candidateLower.has(s.toLowerCase())).length;
+      const ratio = skillsRequired.length > 0 ? overlap / skillsRequired.length : 0;
+      return { job, skillsRequired, preScore: overlap * 10 + ratio * 5 };
+    })
+    .sort((a, b) => b.preScore - a.preScore)
+    .slice(0, 16);
+
+  const matched = await Promise.all(
+    preScored.map(async ({ job, skillsRequired }) => {
       const match = await aiClient.matchCandidate({
         candidate_skills: candidateSkills,
         candidate_text: profile ? `${profile.headline} ${profile.bio} ${profile.resumeText}` : "",

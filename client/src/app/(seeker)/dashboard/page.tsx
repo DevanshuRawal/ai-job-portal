@@ -11,12 +11,17 @@ import { JobCard } from "@/components/jobs/JobCard";
 export default function SeekerDashboardPage() {
   const [profile, setProfile] = useState<SeekerProfile | null>(null);
   const [jobs, setJobs] = useState<Job[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     apiRequest<{ profile: SeekerProfile }>("/seeker/profile")
       .then((d) => setProfile(d.profile))
       .catch(() => {});
-    jobService.recommendedJobs().then(setJobs).catch(() => {});
+    jobService
+      .recommendedJobs()
+      .then(setJobs)
+      .catch(() => {})
+      .finally(() => setLoading(false));
   }, []);
 
   return (
@@ -40,11 +45,19 @@ export default function SeekerDashboardPage() {
 
       <div>
         <h2 className="mb-3 text-lg font-semibold">AI Recommended Jobs</h2>
-        <div className="grid gap-4 md:grid-cols-2">
-          {jobs.map((job) => (
-            <JobCard key={job.id} job={job} />
-          ))}
-        </div>
+        {loading ? (
+          <div className="grid gap-4 md:grid-cols-2">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="h-44 animate-pulse rounded-2xl border border-slate-200 bg-white p-5" />
+            ))}
+          </div>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2">
+            {jobs.map((job) => (
+              <JobCard key={job.id} job={job} />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
