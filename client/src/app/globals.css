@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark body {
+    background-color: #070709;
+    color: #f8fafc;
+  }
+}
+
+.bg-grid-slate {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Light mode contrast polish for muted labels, inputs & placeholders */
+html:not(.dark) .text-slate-400 {
+  color: #64748b !important;
+}
+
+html:not(.dark) .text-slate-500 {
+  color: #475569 !important;
+}
+
+html:not(.dark) input,
+html:not(.dark) select,
+html:not(.dark) textarea {
+  color: #0f172a;
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Red & Black dark theme harmonization (high-contrast readable text & surfaces) */
+html.dark .bg-grid-slate {
+  background-image: radial-gradient(rgba(220, 38, 38, 0.22) 1px, transparent 1px);
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/90,
+html.dark .bg-white\/95,
+html.dark .bg-white\/80 {
+  background-color: #111116 !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/90,
+html.dark .bg-slate-50\/80,
+html.dark .bg-slate-50\/50 {
+  background-color: #0b0b10 !important;
+}
+
+html.dark .bg-slate-100,
+html.dark .bg-slate-200 {
+  background-color: #1a1a22 !important;
+}
+
+/* Light pastel gradients (e.g., Campus/CTA banners) -> dark crimson/black surface */
+html.dark .from-indigo-50,
+html.dark .from-slate-50,
+html.dark .from-blue-50 {
+  background-image: linear-gradient(135deg, #1a0b0f 0%, #111116 60%, #180c10 100%) !important;
+}
+
+html.dark .from-indigo-600 {
+  background-image: linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%) !important;
+  color: #ffffff !important;
+}
+
+/* Borders */
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-100,
+html.dark .border-slate-300,
+html.dark .border-indigo-200,
+html.dark .border-indigo-300 {
+  border-color: #36171e !important;
+}
+
+/* Crisp readable text hierarchy */
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+html.dark .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+/* Primary action buttons & red accents */
+html.dark .bg-slate-900,
+html.dark .bg-indigo-600,
+html.dark .bg-blue-600 {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+html.dark .bg-slate-900:hover,
+html.dark .bg-indigo-600:hover,
+html.dark .bg-blue-600:hover,
+html.dark .hover\:bg-slate-800:hover,
+html.dark .hover\:bg-indigo-700:hover,
+html.dark .hover\:bg-blue-700:hover {
+  background-color: #b91c1c !important;
+}
+
+html.dark .text-indigo-600,
+html.dark .text-blue-600 {
+  color: #f87171 !important;
+}
+
+html.dark .bg-indigo-50,
+html.dark .bg-indigo-50\/80,
+html.dark .bg-indigo-50\/70,
+html.dark .bg-indigo-50\/50,
+html.dark .bg-indigo-100,
+html.dark .bg-blue-50,
+html.dark .bg-violet-50,
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/70,
+html.dark .bg-red-50 {
+  background-color: rgba(220, 38, 38, 0.18) !important;
+}
+
+html.dark .border-rose-200,
+html.dark .border-red-200 {
+  border-color: rgba(244, 63, 94, 0.45) !important;
+}
+
+html.dark .text-indigo-700,
+html.dark .text-indigo-800,
+html.dark .text-blue-700,
+html.dark .text-rose-700,
+html.dark .text-rose-600,
+html.dark .text-red-700 {
+  color: #fecaca !important;
+}
+
+/* Status & match badges (ensure dark background + bright text) */
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/70,
+html.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+}
+
+html.dark .border-emerald-200,
+html.dark .border-emerald-400 {
+  border-color: rgba(16, 185, 129, 0.4) !important;
+}
+
+html.dark .text-emerald-600,
+html.dark .text-emerald-700,
+html.dark .text-emerald-900 {
+  color: #6ee7b7 !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/90,
+html.dark .bg-amber-50\/70,
+html.dark .bg-orange-50 {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+}
+
+html.dark .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.4) !important;
+}
+
+html.dark .text-amber-600,
+html.dark .text-amber-700,
+html.dark .text-amber-800 {
+  color: #fcd34d !important;
+}
+
+/* Hover states on dark cards/links */
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-indigo-50:hover,
+html.dark .hover\:bg-indigo-50\/50:hover {
+  background-color: #1f1417 !important;
+}
+
+/* Form inputs & placeholders */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0b0b10;
+  color: #f8fafc;
+  border-color: #3f1d24;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #94a3b8 !important;
+}

@@ -31,3 +31,15 @@ build/
 
 ### VS Code ###
 .vscode/
+
+
+**/node_modules/
+**/.next/
+**/dist/
+**/__pycache__/
+.venv/
+.env
+**/.env
+**/.env.local
+**/*.db
+server/uploads/
