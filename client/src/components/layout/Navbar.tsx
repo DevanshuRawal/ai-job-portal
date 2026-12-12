@@ -68,15 +68,15 @@ export function Navbar() {
           });
           if (!res.ok) return;
           const json = await res.json();
-          const p = json?.data || {};
+          const p = json?.data?.profile || json?.data || {};
           if (p.avatarUrl) setAvatarUrl(p.avatarUrl);
-          if (p.degree || p.college) {
-            setProfileSubtitle([p.degree, p.college].filter(Boolean).join(" at "));
+          if (p.degreeTitle || p.degree || p.college) {
+            setProfileSubtitle([p.degreeTitle || p.degree, p.college].filter(Boolean).join(" at "));
           }
           let score = 20;
           if (p.phone) score += 15;
           if (p.skills?.length) score += 20;
-          if (p.degree) score += 15;
+          if (p.degreeTitle || p.degree) score += 15;
           if (p.resumeUrl) score += 20;
           if (p.avatarUrl) score += 10;
           setProfileCompletion(Math.min(100, score));

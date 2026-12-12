@@ -352,6 +352,9 @@ export default function SeekerProfilePage() {
         throw new Error(json.message || "Photo upload failed");
       }
       setAvatarUrl(json.data.avatarUrl);
+      if (user?.id) {
+        localStorage.setItem(`ai_job_portal_avatar_${user.id}`, json.data.avatarUrl);
+      }
       window.dispatchEvent(new Event("profile-updated"));
       setSavedMsg("Profile photo updated!");
     } catch (err) {
