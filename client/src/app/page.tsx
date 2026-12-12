@@ -17,6 +17,7 @@ export default function HomePage() {
   const [maxExperience, setMaxExperience] = useState("");
   const [quickEmail, setQuickEmail] = useState("");
   const [quickLoading, setQuickLoading] = useState(false);
+  const [quickError, setQuickError] = useState("");
   const [resumeStatus, setResumeStatus] = useState("");
   const [extractedSkills, setExtractedSkills] = useState<string[]>([]);
   const [allJobs, setAllJobs] = useState<Job[]>([]);
@@ -46,11 +47,23 @@ export default function HomePage() {
   const onQuickEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!quickEmail.trim()) return;
+    setQuickError("");
     setQuickLoading(true);
     try {
       const data = await authService.emailLogin(quickEmail.trim(), "SEEKER");
       setAuth(data.user, data.accessToken);
-      router.push("/dashboard");
+      if (data.user.role === "RECRUITER") {
+        router.push("/recruiter/dashboard");
+      } else if (data.user.role === "ADMIN") {
+        router.push("/admin/dashboard");
+      } else {
+        router.push("/dashboard");
+      }
+    } catch (err: unknown) {
+      const msg =
+        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
+        (err instanceof Error ? err.message : "Failed to sign in with email");
+      setQuickError(msg);
     } finally {
       setQuickLoading(false);
     }
@@ -173,6 +186,11 @@ export default function HomePage() {
                 {portalReference.hero.registerPrompt}
               </p>
               <form onSubmit={onQuickEmailLogin} className="mt-3 space-y-2.5">
+                {quickError && (
+                  <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+                    {quickError}
+                  </p>
+                )}
                 <input
                   type="email"
                   required
@@ -191,7 +209,7 @@ export default function HomePage() {
               </form>
               <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500">
                 <Link href="/login" className="font-semibold text-slate-700 hover:underline">
-                  Password / Demo Login
+                  Login with Password
                 </Link>
                 <Link href="/register" className="font-semibold text-indigo-600 hover:underline">
                   Register Free
