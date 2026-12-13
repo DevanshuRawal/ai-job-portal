@@ -39,6 +39,7 @@ export function Navbar() {
     const initial = resolveTheme(saved, prefersDark);
     setTheme(initial);
     document.documentElement.classList.toggle("dark", initial === "dark");
+    document.documentElement.style.colorScheme = initial;
   }, [hydrate]);
 
   useEffect(() => {
@@ -205,7 +206,12 @@ export function Navbar() {
   const handleSelectTheme = (target: ThemeMode) => {
     setTheme(target);
     localStorage.setItem(THEME_STORAGE_KEY, target);
-    document.documentElement.classList.toggle("dark", target === "dark");
+    if (target === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+    document.documentElement.style.colorScheme = target;
   };
 
   const handleLogout = () => {
@@ -425,7 +431,31 @@ export function Navbar() {
               Campus
             </Link>
 
-            {!user && (
+            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
+            <button
+              type="button"
+              onClick={() => handleSelectTheme("light")}
+              className={`rounded-lg border py-2 text-xs font-semibold ${
+                theme === "light"
+                  ? "border-indigo-600 bg-indigo-50 text-indigo-700"
+                  : "border-slate-200 bg-white text-slate-700"
+              }`}
+            >
+              ☀️ Light Theme
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectTheme("dark")}
+              className={`rounded-lg border py-2 text-xs font-semibold ${
+                theme === "dark"
+                  ? "border-red-600 bg-red-600 text-white"
+                  : "border-slate-200 bg-white text-slate-700"
+              }`}
+            >
+              🌙 Dark Theme
+            </button>
+          </div>
+          {!user && (
               <>
                 <Link href="/register" className="rounded-lg px-3 py-1.5 text-sm font-medium text-indigo-600 hover:bg-indigo-50">
                   For Employers
@@ -470,7 +500,7 @@ export function Navbar() {
               onClick={() => handleSelectTheme("light")}
               aria-pressed={theme === "light"}
               title="Light Theme"
-              className={`rounded-md px-1.5 py-1 transition sm:px-2 ${
+              className={`min-h-[30px] min-w-[30px] touch-manipulation rounded-md px-2 py-1 transition ${
                 theme === "light"
                   ? "bg-white text-slate-900 shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
@@ -483,7 +513,7 @@ export function Navbar() {
               onClick={() => handleSelectTheme("dark")}
               aria-pressed={theme === "dark"}
               title="Dark Theme"
-              className={`rounded-md px-1.5 py-1 transition sm:px-2 ${
+              className={`min-h-[30px] min-w-[30px] touch-manipulation rounded-md px-2 py-1 transition ${
                 theme === "dark"
                   ? "bg-red-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
@@ -656,6 +686,30 @@ export function Navbar() {
             {user?.role === "ADMIN" && (
               <Link href="/admin/dashboard" onClick={() => setMobileOpen(false)} className={navLinkClass("/admin/dashboard")}>Admin Panel</Link>
             )}
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
+            <button
+              type="button"
+              onClick={() => handleSelectTheme("light")}
+              className={`rounded-lg border py-2 text-xs font-semibold ${
+                theme === "light"
+                  ? "border-indigo-600 bg-indigo-50 text-indigo-700"
+                  : "border-slate-200 bg-white text-slate-700"
+              }`}
+            >
+              ☀️ Light Theme
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectTheme("dark")}
+              className={`rounded-lg border py-2 text-xs font-semibold ${
+                theme === "dark"
+                  ? "border-red-600 bg-red-600 text-white"
+                  : "border-slate-200 bg-white text-slate-700"
+              }`}
+            >
+              🌙 Dark Theme
+            </button>
           </div>
           {!user && (
             <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 sm:hidden">
