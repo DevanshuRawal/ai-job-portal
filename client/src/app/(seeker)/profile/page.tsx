@@ -352,9 +352,6 @@ export default function SeekerProfilePage() {
         throw new Error(json.message || "Photo upload failed");
       }
       setAvatarUrl(json.data.avatarUrl);
-      if (user?.id) {
-        localStorage.setItem(`ai_job_portal_avatar_${user.id}`, json.data.avatarUrl);
-      }
       window.dispatchEvent(new Event("profile-updated"));
       setSavedMsg("Profile photo updated!");
     } catch (err) {
@@ -418,7 +415,9 @@ export default function SeekerProfilePage() {
                 <img
                   src={`${(process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1").replace("/api/v1", "")}${avatarUrl}`}
                   alt={fullName || "Profile"}
-                  className="absolute h-16 w-16 rounded-full object-cover"
+                  loading="eager"
+                  decoding="async"
+                  className="absolute h-16 w-16 rounded-full object-cover object-top"
                 />
               ) : (
                 <span className="absolute flex h-16 w-16 items-center justify-center rounded-full bg-indigo-50 text-lg font-bold text-indigo-700">

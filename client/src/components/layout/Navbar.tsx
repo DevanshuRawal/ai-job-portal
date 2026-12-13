@@ -22,6 +22,7 @@ export function Navbar() {
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileDrawerOpen, setProfileDrawerOpen] = useState(false);
+  const [photoPreviewOpen, setPhotoPreviewOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState<NavNotification[]>([]);
   const [avatarUrl, setAvatarUrl] = useState("");
@@ -596,10 +597,12 @@ export function Navbar() {
                   <img
                     src={resolvedAvatarSrc}
                     alt={user.fullName}
-                    className="h-7 w-7 rounded-full object-cover ring-1 ring-slate-200"
+                    loading="eager"
+                    decoding="async"
+                    className="h-8 w-8 rounded-full object-cover object-top ring-1 ring-slate-200"
                   />
                 ) : (
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
                     {user.fullName.charAt(0).toUpperCase()}
                   </span>
                 )}
@@ -669,13 +672,22 @@ export function Navbar() {
 
           {/* User Photo + Progress Ring + Name */}
           <div className="mt-1 flex items-center gap-4">
-            <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-4 border-emerald-500 p-0.5">
+            <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-4 border-emerald-500 p-0.5">
               {resolvedAvatarSrc ? (
-                <img
-                  src={resolvedAvatarSrc}
-                  alt={user.fullName}
-                  className="h-full w-full rounded-full object-cover"
-                />
+                <button
+                  type="button"
+                  onClick={() => setPhotoPreviewOpen(true)}
+                  title="View HD Photo"
+                  className="h-full w-full overflow-hidden rounded-full focus:outline-none"
+                >
+                  <img
+                    src={resolvedAvatarSrc}
+                    alt={user.fullName}
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full rounded-full object-cover object-top transition hover:scale-105"
+                  />
+                </button>
               ) : (
                 <span className="flex h-full w-full items-center justify-center rounded-full bg-indigo-600 text-lg font-bold text-white">
                   {user.fullName.charAt(0).toUpperCase()}
@@ -806,6 +818,34 @@ export function Navbar() {
               <span>Logout</span>
             </button>
           </nav>
+        </div>
+      </div>
+    )}
+    {photoPreviewOpen && resolvedAvatarSrc && user && (
+      <div
+        className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-xs"
+        onClick={() => setPhotoPreviewOpen(false)}
+      >
+        <div
+          className="relative max-w-md overflow-hidden rounded-2xl border border-slate-700 bg-white p-2 shadow-2xl"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <button
+            type="button"
+            onClick={() => setPhotoPreviewOpen(false)}
+            aria-label="Close HD preview"
+            className="absolute right-3 top-3 rounded-full bg-slate-900/75 px-2.5 py-1 text-xs font-bold text-white hover:bg-slate-900"
+          >
+            ✕
+          </button>
+          <img
+            src={resolvedAvatarSrc}
+            alt={user.fullName}
+            className="max-h-[75vh] w-full rounded-xl object-contain"
+          />
+          <p className="py-2 text-center text-xs font-semibold text-slate-700">
+            {user.fullName} — HD Profile Photo
+          </p>
         </div>
       </div>
     )}
