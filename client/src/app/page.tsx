@@ -99,7 +99,7 @@ export default function HomePage() {
   return (
     <div className="space-y-12 pb-6">
       {/* Hero + Quick Auth */}
-      <section className="bg-grid-slate relative overflow-hidden rounded-3xl border border-slate-200 bg-white px-6 py-10 shadow-sm sm:px-10 sm:py-12">
+      <section className="bg-grid-slate relative overflow-hidden rounded-3xl border border-slate-200 bg-white px-4 py-6 shadow-sm sm:px-10 sm:py-12">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className={user ? "lg:col-span-12 text-center" : "lg:col-span-8"}>
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/80 px-3.5 py-1 text-xs font-semibold text-indigo-700">
