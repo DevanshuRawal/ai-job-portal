@@ -431,31 +431,7 @@ export function Navbar() {
               Campus
             </Link>
 
-            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
-            <button
-              type="button"
-              onClick={() => handleSelectTheme("light")}
-              className={`rounded-lg border py-2 text-xs font-semibold ${
-                theme === "light"
-                  ? "border-indigo-600 bg-indigo-50 text-indigo-700"
-                  : "border-slate-200 bg-white text-slate-700"
-              }`}
-            >
-              ☀️ Light Theme
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSelectTheme("dark")}
-              className={`rounded-lg border py-2 text-xs font-semibold ${
-                theme === "dark"
-                  ? "border-red-600 bg-red-600 text-white"
-                  : "border-slate-200 bg-white text-slate-700"
-              }`}
-            >
-              🌙 Dark Theme
-            </button>
-          </div>
-          {!user && (
+            {!user && (
               <>
                 <Link href="/register" className="rounded-lg px-3 py-1.5 text-sm font-medium text-indigo-600 hover:bg-indigo-50">
                   For Employers
