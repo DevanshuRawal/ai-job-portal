@@ -245,6 +245,13 @@ router.patch("/applications/:id", async (req: AuthenticatedRequest, res) => {
       ...(req.body.recruiterNotes !== undefined ? { recruiterNotes: String(req.body.recruiterNotes) } : {}),
     },
   });
+  if (req.body.status && app.seekerId) {
+    await prisma.seekerProfile.updateMany({
+      where: { userId: app.seekerId },
+      data: { profileViews: { increment: 1 } },
+    });
+  }
+
   if (req.body.status && app.seeker?.email) {
     await sendApplicationStatusEmail({
       to: app.seeker.email,
@@ -277,6 +284,23 @@ router.post("/talent-search", async (req: AuthenticatedRequest, res) => {
       resume_text: s.seekerProfile?.resumeText || s.seekerProfile?.bio || "",
     })),
   });
+
+  // Increment real searchAppearances counter for matched candidates
+  const resultList = Array.isArray(results)
+    ? results
+    : Array.isArray((results as { candidates?: unknown[] })?.candidates)
+    ? (results as { candidates: Array<{ user_id?: string; match_score?: number }> }).candidates
+    : [];
+  const matchedUserIds = resultList
+    .filter((r: { user_id?: string; match_score?: number }) => r.user_id && (r.match_score ?? 1) > 0)
+    .map((r: { user_id?: string }) => r.user_id as string);
+
+  if (matchedUserIds.length > 0) {
+    await prisma.seekerProfile.updateMany({
+      where: { userId: { in: matchedUserIds } },
+      data: { searchAppearances: { increment: 1 } },
+    });
+  }
 
   return ok(res, results);
 });

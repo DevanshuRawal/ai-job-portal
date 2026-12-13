@@ -86,9 +86,7 @@ export function Navbar() {
           const apps = await jobService.myApplications().catch(() => []);
           const hrActedCount = apps.filter((a) => a.status && a.status !== "APPLIED").length;
           setRecruiterActions(hrActedCount);
-          // Search appearances only count once profile has skills/resume or applications
-          const appearances = p.skills?.length || p.resumeUrl ? apps.length + (p.skills?.length || 0) : 0;
-          setSearchAppearances(appearances);
+          setSearchAppearances(Number(p.searchAppearances ?? 0));
         } catch {}
       } else {
         setRecruiterActions(0);
@@ -769,7 +767,7 @@ export function Navbar() {
                 </p>
                 <p className="mt-0.5 text-[11px] text-slate-600">Search Appearances</p>
                 <Link
-                  href="/profile"
+                  href="/profile?tab=insights"
                   onClick={() => setProfileDrawerOpen(false)}
                   className="mt-1.5 inline-block text-xs font-bold text-indigo-600 hover:underline"
                 >

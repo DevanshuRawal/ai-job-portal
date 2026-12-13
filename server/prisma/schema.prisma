@@ -51,9 +51,9 @@ model SeekerProfile {
   accomplishments    String   @default("[]") // JSON array
   competitiveExams   String   @default("[]") // JSON array
   employment         String   @default("[]") // JSON array
-  searchAppearances  Int      @default(42)
-  profileViews       Int      @default(18)
-  resumeDownloads    Int      @default(7)
+  searchAppearances  Int      @default(0)
+  profileViews       Int      @default(0)
+  resumeDownloads    Int      @default(0)
   resumeUrl          String   @default("")
   resumeText         String   @default("")
   parsedResume       String   @default("{}") // JSON string

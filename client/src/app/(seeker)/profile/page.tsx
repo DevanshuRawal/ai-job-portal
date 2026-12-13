@@ -141,6 +141,13 @@ export default function SeekerProfilePage() {
   const [avatarUrl, setAvatarUrl] = useState("");
   const [photoUploading, setPhotoUploading] = useState(false);
 
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("tab");
+    if (t === "insights" || t === "applications" || t === "edit") {
+      setTab(t);
+    }
+  }, []);
+
   const syncFromResponse = (res: ProfileApiResponse) => {
     setData(res);
     setFullName(res.user?.fullName || "");
